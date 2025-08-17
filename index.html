@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18 Rodri - Invitación Deluxe</title>
+<style>
+/* Reset y tipografía */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body, html { height:100%; overflow-x:hidden; scroll-behavior:smooth; background:#000; color:#FFD700; }
+
+/* Fondo con partículas doradas y destellos */
+body::before {
+    content:"";
+    position:fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: radial-gradient(circle, rgba(255,215,0,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* Confeti dorado en cascada */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #FFD700;
+    top: -10px;
+    border-radius:50%;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    100% { transform: translateY(120vh) rotate(360deg); opacity:0; }
+}
+
+/* Sección principal */
+.hero {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    padding:20px;
+    overflow:hidden;
+}
+
+/* Texto brillante */
+.hero h1 {
+    font-size:4rem;
+    font-family:'Cinzel', serif;
+    text-shadow: 0 0 15px #FFD700, 0 0 25px #FFD700;
+    margin-bottom:20px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+.hero p {
+    font-size:1.5rem;
+    max-width:400px;
+    line-height:1.6;
+    text-shadow: 0 0 10px #FFD700;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700; }
+    to { text-shadow: 0 0 20px #FFD700, 0 0 35px #FFD700; }
+}
+
+/* Sección cuenta regresiva */
+.countdown-section {
+    padding:80px 20px;
+    background: linear-gradient(to top, #111, #000);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.countdown {
+    display:flex;
+    gap:25px;
+    font-size:2.2rem;
+    margin-bottom:40px;
+}
+
+.countdown div {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    background: rgba(255,215,0,0.1);
+    padding:15px 20px;
+    border-radius:15px;
+    backdrop-filter: blur(5px);
+}
+
+.countdown div span {
+    font-size:2.5rem;
+    font-weight:bold;
+    text-shadow:0 0 10px #FFD700;
+}
+
+/* Botones minimalistas */
+.btn {
+    padding:15px 25px;
+    margin:10px;
+    background: #FFD700;
+    border:none;
+    border-radius:15px;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+    transition: all 0.3s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+    box-shadow: 0 0 15px #FFD700;
+}
+.btn:hover {
+    transform: scale(1.1);
+    background:#FFC700;
+}
+
+/* Sección regalo mejorada */
+.gift-section {
+    margin-top:30px;
+    max-width:350px;
+    text-align:center;
+}
+.gift-section input {
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    margin-top:10px;
+    width:100%;
+    font-size:1rem;
+}
+.gift-section .alias-box {
+    margin-top:10px;
+    padding:10px;
+    background: rgba(255,215,0,0.2);
+    border-radius:8px;
+    display:none;
+    cursor: pointer;
+    user-select: all;
+}
+
+/* Responsivo */
+@media(max-width:600px){
+    .hero h1 { font-size:3rem; }
+    .hero p { font-size:1.2rem; }
+    .countdown { flex-direction:column; gap:15px; }
+    .countdown div span { font-size:2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sección principal -->
+<div class="hero">
+    <h1>18 RODRI</h1>
+    <p>✨                                          ✨
+Quiero celebrar este momento tan especial rodeado de quienes han estado a mi lado en cada paso del camino. Cada risa, cada recuerdo y cada apoyo me han llevado hasta aquí, y nada sería igual sin ustedes. Gracias por formar parte de mi vida; será una noche para disfrutar, recordar y crear nuevos recuerdos juntos..</p>
+</div>
+
+<!-- Confeti -->
+<script>
+for(let i=0;i<150;i++){
+    let confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random()*100+'vw';
+    confetti.style.animationDuration = (Math.random()*3 + 2) + 's';
+    confetti.style.width = confetti.style.height = (Math.random()*6 + 4) + 'px';
+    document.body.appendChild(confetti);
+}
+</script>
+
+<!-- Cuenta regresiva y botones -->
+<div class="countdown-section">
+    <div class="countdown">
+        <div><span id="days">0</span>Días</div>
+        <div><span id="hours">0</span>Horas</div>
+        <div><span id="minutes">0</span>Minutos</div>
+        <div><span id="seconds">0</span>Segundos</div>
+    </div>
+
+    <button class="btn" onclick="window.open('https://www.google.com/maps?q=Camioneros+San+Rafael','_blank')">
+        📍 Cómo llegar
+    </button>
+
+    <div class="gift-section">
+        <button class="btn" id="giftBtn">🎁 Regalo</button>
+        <div id="giftMsg" style="display:none; margin-top:10px; font-size:1.2rem;">¡Gracias por tu detalle! Lo más importante es que vengas a celebrar 🎉</div>
+        <div id="aliasBox" class="alias-box">RodriSanchez18</div>
+    </div>
+</div>
+
+<script>
+// Cuenta regresiva
+const countdownDate = new Date("March 7, 2026 21:00:00").getTime();
+function updateCountdown(){
+    const now = new Date().getTime();
+    const distance = countdownDate - now;
+    const days = Math.floor(distance/(1000*60*60*24));
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((distance%(1000*60))/1000);
+    document.getElementById('days').innerText=days;
+    document.getElementById('hours').innerText=hours;
+    document.getElementById('minutes').innerText=minutes;
+    document.getElementById('seconds').innerText=seconds;
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+// Botón de regalo
+const giftBtn = document.getElementById('giftBtn');
+giftBtn.addEventListener('click', () => {
+    document.getElementById('giftMsg').style.display = 'block';
+    document.getElementById('aliasBox').style.display = 'block';
+});
+</script>
+
+</body>
+</html>
